@@ -1,37 +1,113 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Developer Learning Journal</title>
+    <title>Student Registration</title>
 </head>
-<body>
-
+<body >
     <header>
-        <h1>My Developer Journey</h1>
-        <p>Learning Full-Stack Development</p>
-    </header>
-
-    <main>
-        <section>
-            <h2>About Me</h2>
-            <p>I am an engineering student passionate about software development.</p>
+        <section id="home">
+        <h1>Student registration
+        </h1>
+        <ul>
+            <li>learn</li>
+            <li>grow</li>
+            <li>achieve</li>
+        </ul>
+        <p>welcome to our student portal ! Fill out the form below to register and be the part of our community</p>
         </section>
-
         <section>
-            <h2>My Learning Goals</h2>
-            <ul>
-                <li>Master Full-Stack Development</li>
-                <li>Improve Data Structures and Algorithms</li>
-                <li>Learn Artificial Intelligence</li>
-            </ul>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE2IxdCG4wYiJW7pa29tXf1ICDPRsainw_z2EyQztRCw&s=10" alt="student profile" 
+            width="100" height="100">
+        </section>
+        <section>
+            <nav>
+                <ul>
+                    <li> 
+                        <a href="#home">home</a>
+                    </li>
+                    <li><a href="#hobbies">hobbies</a></li>
+                    <li>
+                        <a href="#about">about</a>
+                        </li>
+                        <li><a href="#marks">marks</a></li>
+                        <li><a href="#register">register</a></li>
+                </ul>
+            </nav>
+        </section>
+    </header>
+    <main>
+        <section id="about">
+            <h2> About our students</h2>
+            <p>
+                our students are the heart of our instition. They come from diverse backgroud and bring unique perspectives the energy and creativity
+
+            </p>
+        </section>
+        <section id="hobbies">
+            <h2>
+                MY HOBBIES
+            </h2>
+            <ol>
+                <li>coding and problem solving</li>
+                <li>reading books</li>
+                <li>listening to music</li>
+            </ol>
+        </section>
+        <section id="marks">
+            <table>
+                <caption>Student marks</caption>
+                <tr>
+                    <th>subject</th>
+                    <th>marks</th>
+
+                </tr>
+                <tr>
+                    <td>maths</td>
+                    <td>90</td>
+                </tr>
+                <tr>
+                    <td>science</td>
+                    <td>85</td>
+                </tr>
+                <tr>
+                    <td>english</td>
+                    <td>95</td>
+                    </tr>
+
+            </table>
+        </section>
+        <section id="register">
+            <h2>Student registration form</h2>
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required><br>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required><br>
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" required><br>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required><br>
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                    
+                </select><br>
+                <label for="year">Year of study:</label>
+                    <input type="radio" id="firstyear" name="year" value="firstyear" required>First year
+                    <input type="radio" id="secondyear" name="year" value="secondyear">Second year
+                    <input type="radio" id="thirdyear" name="year" value="thirdyear">Third year
+                    <input type="radio" id="fourthyear" name="year" value="fourthyear">Fourth year<br>
+                <input type="submit" value="Register">
+            </form>
         </section>
     </main>
-
     <footer>
-        <p>Developer Learning Journal - 2026</p>
+        <h4>thanks for visiting!</h4>
     </footer>
-
 </body>
 </html>
