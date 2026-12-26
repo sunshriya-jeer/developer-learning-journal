@@ -7,20 +7,6 @@
 </head>
 <body >
     <header>
-        <section id="home">
-        <h1>Student registration
-        </h1>
-        <ul>
-            <li>learn</li>
-            <li>grow</li>
-            <li>achieve</li>
-        </ul>
-        <p>welcome to our student portal ! Fill out the form below to register and be the part of our community</p>
-        </section>
-        <section>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE2IxdCG4wYiJW7pa29tXf1ICDPRsainw_z2EyQztRCw&s=10" alt="student profile" 
-            width="100" height="100">
-        </section>
         <section>
             <nav>
                 <ul>
@@ -36,12 +22,27 @@
                 </ul>
             </nav>
         </section>
+        <section id="home">
+        <h1>Student registration
+        </h1>
+        <ul>
+            <li>learn</li>
+            <li>grow</li>
+            <li>achieve</li>
+        </ul>
+        <p>welcome to our student portal ! Fill out the form below to register and be the part of our community</p>
+        </section>
+        <section>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE2IxdCG4wYiJW7pa29tXf1ICDPRsainw_z2EyQztRCw&s=10" alt="student profile" 
+            width="100" height="100">
+        </section>
+        
     </header>
     <main>
         <section id="about">
             <h2> About our students</h2>
             <p>
-                our students are the heart of our instition. They come from diverse backgroud and bring unique perspectives the energy and creativity
+                Our students are the heart of our institution. They come from diverse backgrounds and bring unique perspectives, the energy and creativity.
 
             </p>
         </section>
@@ -58,12 +59,14 @@
         <section id="marks">
             <table>
                 <caption>Student marks</caption>
-                <tr>
-                    <th>subject</th>
-                    <th>marks</th>
-
-                </tr>
-                <tr>
+                <thead>
+                    <tr>
+                        <th scope="col">subject</th>
+                        <th scope="col">marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
                     <td>maths</td>
                     <td>90</td>
                 </tr>
@@ -75,20 +78,29 @@
                     <td>english</td>
                     <td>95</td>
                     </tr>
+                </tbody>
 
             </table>
         </section>
         <section id="register">
             <h2>Student registration form</h2>
-            <form>
+            <form action="submit_form.php" method="post">
+                <fieldset>
+                    <legend>Personal Information</legend>
                 <label for="name">Name:</label>
                 <input type="text" id="name" name="name" required><br>
                 <label for="email">Email:</label>
                 <input type="email" id="email" name="email" required><br>
                 <label for="age">Age:</label>
-                <input type="number" id="age" name="age" required><br>
+                <input type="number" id="age" name="age" min="16" max="100" required><br>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required><br>
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="1234567890" required><br>
+                <label for="portfolio_url">Portfolio URL:</label>
+                <input type="url" id="portfolio_url" name="portfolio_url" placeholder="https://your-portfolio.com" required><br>
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required><br>
+                <input type="password" id="password" name="password" minlength="8" maxlength="20" required><br>
                 <label for="gender">Gender:</label>
                 <select id="gender" name="gender" required>
                     <option value="">Select</option>
@@ -97,17 +109,71 @@
                     <option value="other">Other</option>
                     
                 </select><br>
-                <label for="year">Year of study:</label>
+                <label for="country">Country:</label>
+                <input type="text" id="country" name="country"  readonly value="india" required><br>
+                </fieldset>
+                <fieldset>
+                    <legend>Academic Information</legend>
+                    <label for="year">Year of study:</label>
                     <input type="radio" id="firstyear" name="year" value="firstyear" required>First year
                     <input type="radio" id="secondyear" name="year" value="secondyear">Second year
                     <input type="radio" id="thirdyear" name="year" value="thirdyear">Third year
                     <input type="radio" id="fourthyear" name="year" value="fourthyear">Fourth year<br>
+                </fieldset>
+                <fieldset>
+                    <legend>student id</legend>
+                    <label for="student_id">Student ID:</label>
+                    <input type="text" id="student_id" name="student_id" disabled value="STU101"><br>
+                </fieldset>
+                <fieldset>
+                    <legend>Marks</legend>
+                    <label for="maths">Maths:</label>
+                    <input type="number" id="maths" name="maths" min="0" max="100" required><br>
+                    <label for="science">Science:</label>
+                    <input type="number" id="science" name="science" min="0" max="100" required><br>
+                    <label for="english">English:</label>
+                    <input type="number" id="english" name="english" min="0" max="100" required><br>
+                </fieldset>
+                <fieldset>
+                    <legend>Interests</legend>
+                    <p>select your hobbies:</p>
+                    <label for="coding">Coding</label>
+                    <input type="checkbox" id="coding" name="hobbies" value="coding">
+                    <label for="reading">Reading</label>
+                    <input type="checkbox" id="reading" name="hobbies" value="reading"> 
+                    <label for="music">Music</label>
+                    <input type="checkbox" id="music" name="hobbies" value="music">
+                    <label for="sports">Sports</label>
+                    <input type="checkbox" id="sports" name="hobbies" value="sports">
+                    
+                <br>
+                    <label for="about_yourself">About yourself:</label>
+                    <textarea id="about_yourself" name="about_yourself" rows="4" cols="50" placeholder="write about yourself"></textarea><br>
+                </fieldset>
+                <br>
+                <audio controls>
+                    <source src="audio.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <br>
+                <video controls width="400" height="250">
+                    <source src="video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <br>
+                <iframe src="https://www.youtube.com/embed/ESnrn1kAD4E" width="560" height="315" title="youtube video" allowfullscreen></iframe><br>
                 <input type="submit" value="Register">
+                <br>
+                <figure>
+                    <img src="student.jpg" alt="A student smiling" width="200" height="200">
+                    <figcaption>welcome to our community</figcaption>
+                </figure>
             </form>
         </section>
     </main>
     <footer>
-        <h4>thanks for visiting!</h4>
+        <h4>THANKS FOR VISITING!</h4>
+        <p> &copy; 2026 Student Registration. All rights reserved.</p>
     </footer>
 </body>
 </html>
